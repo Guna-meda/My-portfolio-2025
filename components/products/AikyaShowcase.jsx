@@ -52,14 +52,6 @@ const shots = [
     caption: "Pick the reply you'd post. It teaches what lands.",
     span: "md:col-span-2",
   },
-  {
-    src: "/images/products/aikya-waitlist.webp",
-    w: 800,
-    h: 260,
-    label: "Waitlist",
-    caption: "Letting people in a few at a time.",
-    span: "",
-  },
 ];
 
 function Rise({ children, delay = 0, className = "" }) {
@@ -240,6 +232,28 @@ export default function AikyaShowcase() {
               </figure>
             </Rise>
           ))}
+          <Rise delay={0.15}>
+            <a
+              href={AIKYA_WAITLIST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full min-h-[220px] flex-col justify-between rounded-2xl border border-white/10 p-6 transition hover:border-white/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              style={{ background: TILE }}
+            >
+              <span className={`${geistMono.className} text-[11px] uppercase tracking-[0.14em]`} style={{ color: MUTED }}>
+                Waitlist
+              </span>
+              <span className="text-3xl font-medium leading-tight tracking-[-0.02em]">
+                Tonight, write <span className={`${instrumentSerif.className} font-normal`}>nothing.</span>
+              </span>
+              <span className="text-sm" style={{ color: MUTED }}>
+                Letting people in a few at a time.{" "}
+                <span className="whitespace-nowrap underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white" style={{ color: INK }}>
+                  Get on the list →
+                </span>
+              </span>
+            </a>
+          </Rise>
         </div>
 
         {/* Stack */}
