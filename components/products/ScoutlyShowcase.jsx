@@ -52,7 +52,7 @@ function Pop({ children, delay = 0, rotate = 0, className = "", as = "div", styl
 
 export default function ScoutlyShowcase() {
   return (
-    <section aria-labelledby="scoutly-heading" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <section aria-labelledby="scoutly-heading" className="scroll-mt-28 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div
         className={`${bricolage.className} relative overflow-hidden rounded-[28px] border-[3px] px-5 py-7 shadow-[5px_5px_0_#141414] sm:px-10 sm:py-12 sm:shadow-[8px_8px_0_#141414] lg:px-14 dark:shadow-[5px_5px_0_#FBE74E] sm:dark:shadow-[8px_8px_0_#FBE74E]`}
         style={{ background: PAPER, color: INK, borderColor: INK }}
@@ -72,7 +72,7 @@ export default function ScoutlyShowcase() {
           </span>
         </div>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-12">
+        <div className="mt-6 grid gap-7 sm:mt-8 sm:gap-10 lg:grid-cols-12">
           {/* Copy */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-2.5">
@@ -92,12 +92,15 @@ export default function ScoutlyShowcase() {
               </span>
             </p>
 
-            <p className="mt-6 max-w-md text-base leading-relaxed sm:text-lg" style={{ color: "#3a3a3a" }}>
+            <p className="mt-4 text-[15px] leading-snug sm:hidden" style={{ color: "#3a3a3a" }}>
+              Send your resume on WhatsApp. Get startups that fit you and a drafted email.
+            </p>
+            <p className="mt-6 hidden max-w-md text-base leading-relaxed sm:block sm:text-lg" style={{ color: "#3a3a3a" }}>
               Scoutly finds early-stage startups that fit you, finds the right person to write to, and drafts a short
               email from your own work. Nothing goes out until you reply SEND.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-8">
               <a
                 href={SCOUTLY_URL}
                 target="_blank"
@@ -119,25 +122,16 @@ export default function ScoutlyShowcase() {
             </div>
           </div>
 
-          {/* Phones: the matches screen, big enough to read, with the site pinned behind */}
-          <div className="relative pb-2 pt-2 sm:hidden">
-            <Pop rotate={4} className="absolute right-0 top-0 w-[62%]">
-              <div className="overflow-hidden rounded-xl border-[3px] bg-white shadow-[4px_4px_0_#141414]" style={{ borderColor: INK }}>
-                <div className="flex items-center gap-1.5 border-b-[3px] px-2 py-1 text-[10px] font-bold" style={{ borderColor: INK, background: YELLOW }}>
-                  <span className="h-2 w-2 rounded-full border-2" style={{ borderColor: INK }} />
-                  scoutlynow.in
-                </div>
-                <Image src="/images/products/scoutly-hero.webp" alt="" width={1400} height={713} sizes="60vw" className="h-auto w-full" />
-              </div>
-            </Pop>
-            <Pop rotate={-2} delay={0.12} className="relative ml-0 mt-14 w-[76%] max-w-[300px]">
+          {/* Phones: one visual, the matches screen */}
+          <div className="flex justify-center sm:hidden">
+            <Pop rotate={-2} className="w-[72%] max-w-[270px]">
               <figure className="overflow-hidden rounded-[22px] border-[3px] bg-white shadow-[5px_5px_0_#141414]" style={{ borderColor: INK }}>
                 <Image
                   src="/images/products/scoutly-matches-phone.webp"
                   alt="Scoutly showing three startup matches, each with a fit label and a one-line reason."
                   width={345}
-                  height={415}
-                  sizes="300px"
+                  height={355}
+                  sizes="270px"
                   className="h-auto w-full"
                 />
                 <figcaption className="border-t-[3px] px-3 py-2 text-xs font-bold" style={{ borderColor: INK, background: PINK }}>
@@ -192,7 +186,7 @@ export default function ScoutlyShowcase() {
         </div>
 
         {/* The three beats */}
-        <ol className="mt-12 grid gap-4 md:grid-cols-3">
+        <ol className="mt-12 hidden gap-4 sm:grid md:grid-cols-3">
           {beats.map((b, i) => (
             <Pop
               key={b.tag}
@@ -211,7 +205,7 @@ export default function ScoutlyShowcase() {
         </ol>
 
         {/* Sources ticker */}
-        <div className="mt-10 overflow-hidden rounded-full border-[3px] py-2.5" style={{ borderColor: INK, background: "#fff" }}>
+        <div className="mt-10 hidden overflow-hidden rounded-full border-[3px] py-2.5 sm:block" style={{ borderColor: INK, background: "#fff" }}>
           <div className="scoutly-marquee flex w-max gap-8 whitespace-nowrap text-sm font-bold">
             {[...sources, ...sources].map((s, i) => (
               <span key={i} className="flex items-center gap-8" aria-hidden={i >= sources.length}>
@@ -222,7 +216,7 @@ export default function ScoutlyShowcase() {
           </div>
         </div>
 
-        <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: "#555" }}>
+        <p className="mt-6 hidden text-[11px] font-bold uppercase tracking-[0.18em] sm:block" style={{ color: "#555" }}>
           TypeScript · Node 22 · Postgres · Redis · WhatsApp · Gmail API · LLM agents
         </p>
       </div>

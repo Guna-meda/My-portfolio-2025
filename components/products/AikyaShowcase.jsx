@@ -32,7 +32,7 @@ export default function AikyaShowcase() {
   });
 
   return (
-    <section aria-labelledby="aikya-heading" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <section aria-labelledby="aikya-heading" className="scroll-mt-28 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div
         className={`${geist.className} relative isolate overflow-hidden rounded-[32px] border border-white/10`}
         style={{ background: BG, color: INK }}
@@ -93,7 +93,7 @@ export default function AikyaShowcase() {
         </span>
 
         {/* The poster */}
-        <div className="flex flex-col items-center px-6 pt-12 text-center sm:px-10 sm:pt-16">
+        <div className="flex flex-col items-center px-6 pt-8 text-center sm:px-10 sm:pt-16">
           <h2 id="aikya-heading" className="sr-only">Aikya</h2>
           <motion.div {...rise(0)} className="w-[min(560px,88%)]">
             <AikyaLogo className="h-auto w-full" />
@@ -105,7 +105,7 @@ export default function AikyaShowcase() {
             <span className={`${instrumentSerif.className} font-normal tracking-normal`}>format.</span>
           </motion.p>
 
-          <motion.p {...rise(0.18)} className="mt-5 max-w-xl text-[15px] leading-relaxed sm:text-lg" style={{ color: MUTED }}>
+          <motion.p {...rise(0.18)} className="mt-5 hidden max-w-xl text-[15px] leading-relaxed sm:block sm:text-lg" style={{ color: MUTED }}>
             It learns how you write from your own posts, then drafts posts and replies that sound like you, not like a bot.
           </motion.p>
 
@@ -126,7 +126,7 @@ export default function AikyaShowcase() {
           </motion.div>
 
           {/* The real app, rising out of the glow */}
-          <motion.div {...rise(0.35)} className="relative mt-14 w-full max-w-[880px] sm:mt-16" style={{ perspective: "1400px" }}>
+          <motion.div {...rise(0.35)} className="relative mt-10 w-full max-w-[880px] sm:mt-16" style={{ perspective: "1400px" }}>
             <div
               className="relative -mb-6 overflow-hidden rounded-t-[22px] border border-b-0 border-white/15 p-2 pb-0 shadow-[0_-30px_80px_-30px_rgba(204,255,61,0.35)] sm:-mb-28"
               style={{ background: "#141412", transform: "rotateX(14deg)", transformOrigin: "50% 100%" }}
