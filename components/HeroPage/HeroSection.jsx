@@ -3,7 +3,7 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MaskContainer } from "@/components/ui/svg-mask-effect";
 import FeaturedSection from "./FeaturedSection";
-import BuildingTeaser from "./BuildingTeaser";
+import NowBuilding from "./NowBuilding";
 import VideoSection from "./VideoSection";
 import InstaSection from "./InstaSection";
 import SkillsSection from "./SkillsSection";
@@ -41,8 +41,8 @@ export default function HeroSection() {
 
 
       <div>
+        <NowBuilding />
         <FeaturedSection />
-        <BuildingTeaser />
         <VideoSection />
         <InstaSection />
         <SkillsSection />
