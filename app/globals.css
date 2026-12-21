@@ -167,13 +167,7 @@ body {
   .status-ping { opacity: 0; }
 }
 
-/* ── Product showcases (Aikya, Scoutly) ─────────────────────────────────── */
-@keyframes aikya-orbit-drift {
-  0%, 100% { transform: rotate(-10deg) translateY(0); }
-  50% { transform: rotate(-6deg) translateY(10px); }
-}
-.aikya-orbit-ring { transform: rotate(-10deg); animation: aikya-orbit-drift 14s ease-in-out infinite; }
-
+/* ── Product showcases ─────────────────────────────────────────────────── */
 @keyframes scoutly-marquee {
   to { transform: translateX(-50%); }
 }
@@ -181,17 +175,5 @@ body {
 .scoutly-marquee:hover { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  .aikya-orbit-ring,
   .scoutly-marquee { animation: none !important; }
-}
-@keyframes aikya-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.aikya-bob { animation: aikya-bob 6s ease-in-out infinite; }
-@keyframes scoutly-spin { to { transform: rotate(360deg); } }
-.scoutly-spin { animation: scoutly-spin 16s linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .aikya-bob,
-  .scoutly-spin { animation: none !important; }
 }

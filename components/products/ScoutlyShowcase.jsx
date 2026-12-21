@@ -4,13 +4,13 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { bricolage } from "@/lib/fonts";
 import { SCOUTLY_URL } from "@/lib/content";
-import ScoutlyPhone from "./ScoutlyPhone";
 
 // Scoutly in its own look: off-white paper, thick black outlines, hard
 // shadows and the site's yellow / pink / blue / green "beats".
 const PAPER = "#F9FAF9";
 const INK = "#141414";
 const YELLOW = "#FBE74E";
+const PINK = "#FFCADC";
 const BLUE = "#9DC4F4";
 const GREEN = "#A9E7B9";
 const CHAT = "#E2F2E5";
@@ -68,7 +68,7 @@ export default function ScoutlyShowcase() {
               <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
             </span>
-            Open now on WhatsApp
+            Live on WhatsApp
           </span>
         </div>
 
@@ -117,18 +117,17 @@ export default function ScoutlyShowcase() {
                 scoutlynow.in ↗
               </a>
             </div>
-            <p className="mt-4 text-sm font-bold">No waitlist. Say hi on WhatsApp and send your resume.</p>
           </div>
 
-          {/* The product playing, with its site pinned behind */}
-          <div className="relative sm:min-h-[560px] lg:col-span-6">
-            <Pop rotate={4} className="absolute right-0 top-2 hidden w-[78%] sm:block">
+          {/* Stacked screenshots, like stickers */}
+          <div className="relative lg:col-span-6">
+            <Pop rotate={-2}>
               <a
                 href={SCOUTLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open scoutlynow.in"
-                className="block overflow-hidden rounded-2xl border-[3px] bg-white shadow-[6px_6px_0_#141414] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414]"
+                className="block overflow-hidden rounded-2xl border-[3px] bg-white shadow-[6px_6px_0_#141414] transition-transform hover:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414]"
                 style={{ borderColor: INK }}
               >
                 <div className="flex items-center gap-2 border-b-[3px] px-3 py-2 text-[11px] font-bold" style={{ borderColor: INK, background: YELLOW }}>
@@ -138,35 +137,29 @@ export default function ScoutlyShowcase() {
                 </div>
                 <Image
                   src="/images/products/scoutly-hero.webp"
-                  alt="Scoutly's landing page"
+                  alt="Scoutly's landing page: We find startups that fit you. We write the email. You click SEND."
                   width={1400}
                   height={713}
-                  sizes="(min-width: 1024px) 420px, 70vw"
+                  sizes="(min-width: 1024px) 540px, 100vw"
                   className="h-auto w-full"
                 />
               </a>
             </Pop>
-
-            <Pop rotate={-2} delay={0.15} className="relative z-10 mx-auto w-fit sm:mx-0 sm:ml-4 sm:mt-24 lg:mt-28">
-              <ScoutlyPhone />
+            <Pop rotate={2.5} delay={0.15} className="relative -mt-6 ml-6 sm:-mt-10 sm:ml-16">
+              <figure className="overflow-hidden rounded-2xl border-[3px] bg-white shadow-[6px_6px_0_#141414]" style={{ borderColor: INK }}>
+                <Image
+                  src="/images/products/scoutly-matches.webp"
+                  alt="Scoutly showing three startup matches, each with a fit label and a one-line reason."
+                  width={1220}
+                  height={600}
+                  sizes="(min-width: 1024px) 480px, 90vw"
+                  className="h-auto w-full"
+                />
+                <figcaption className="border-t-[3px] px-3 py-2 text-xs font-bold" style={{ borderColor: INK, background: PINK }}>
+                  Every match comes with a reason.
+                </figcaption>
+              </figure>
             </Pop>
-
-            {/* Stamp */}
-            <div
-              aria-hidden="true"
-              className="absolute bottom-2 right-2 z-20 hidden h-28 w-28 sm:flex items-center justify-center rounded-full border-[3px] shadow-[4px_4px_0_#141414] sm:bottom-6 sm:right-6 sm:h-32 sm:w-32"
-              style={{ background: GREEN, borderColor: INK }}
-            >
-              <svg viewBox="0 0 100 100" className="scoutly-spin absolute inset-0 h-full w-full">
-                <defs>
-                  <path id="scoutly-stamp" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" />
-                </defs>
-                <text fontSize="9" fontWeight="800" letterSpacing="1.6" fill={INK}>
-                  <textPath href="#scoutly-stamp">NOTHING GOES OUT UNTIL YOU SAY ✦ </textPath>
-                </text>
-              </svg>
-              <span className="text-lg font-extrabold tracking-wide">SEND</span>
-            </div>
           </div>
         </div>
 
