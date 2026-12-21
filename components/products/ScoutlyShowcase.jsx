@@ -54,7 +54,7 @@ export default function ScoutlyShowcase() {
   return (
     <section aria-labelledby="scoutly-heading" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div
-        className={`${bricolage.className} relative overflow-hidden rounded-[28px] border-[3px] px-5 py-8 shadow-[8px_8px_0_#141414] sm:px-10 sm:py-12 lg:px-14 dark:shadow-[8px_8px_0_#FBE74E]`}
+        className={`${bricolage.className} relative overflow-hidden rounded-[28px] border-[3px] px-5 py-7 shadow-[5px_5px_0_#141414] sm:px-10 sm:py-12 sm:shadow-[8px_8px_0_#141414] lg:px-14 dark:shadow-[5px_5px_0_#FBE74E] sm:dark:shadow-[8px_8px_0_#FBE74E]`}
         style={{ background: PAPER, color: INK, borderColor: INK }}
       >
         {/* Top bar */}
@@ -81,7 +81,7 @@ export default function ScoutlyShowcase() {
             </div>
             <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em]">A talent agent on WhatsApp</p>
 
-            <p className="mt-6 text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[3.4rem]">
+            <p className="mt-6 text-[clamp(1.75rem,7.8vw,2.25rem)] font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-[3.4rem]">
               It finds the startups.
               <br />
               It writes the email.
@@ -119,8 +119,36 @@ export default function ScoutlyShowcase() {
             </div>
           </div>
 
-          {/* Stacked screenshots, like stickers */}
-          <div className="relative lg:col-span-6">
+          {/* Phones: the matches screen, big enough to read, with the site pinned behind */}
+          <div className="relative pb-2 pt-2 sm:hidden">
+            <Pop rotate={4} className="absolute right-0 top-0 w-[62%]">
+              <div className="overflow-hidden rounded-xl border-[3px] bg-white shadow-[4px_4px_0_#141414]" style={{ borderColor: INK }}>
+                <div className="flex items-center gap-1.5 border-b-[3px] px-2 py-1 text-[10px] font-bold" style={{ borderColor: INK, background: YELLOW }}>
+                  <span className="h-2 w-2 rounded-full border-2" style={{ borderColor: INK }} />
+                  scoutlynow.in
+                </div>
+                <Image src="/images/products/scoutly-hero.webp" alt="" width={1400} height={713} sizes="60vw" className="h-auto w-full" />
+              </div>
+            </Pop>
+            <Pop rotate={-2} delay={0.12} className="relative ml-0 mt-14 w-[76%] max-w-[300px]">
+              <figure className="overflow-hidden rounded-[22px] border-[3px] bg-white shadow-[5px_5px_0_#141414]" style={{ borderColor: INK }}>
+                <Image
+                  src="/images/products/scoutly-matches-phone.webp"
+                  alt="Scoutly showing three startup matches, each with a fit label and a one-line reason."
+                  width={345}
+                  height={415}
+                  sizes="300px"
+                  className="h-auto w-full"
+                />
+                <figcaption className="border-t-[3px] px-3 py-2 text-xs font-bold" style={{ borderColor: INK, background: PINK }}>
+                  Every match comes with a reason.
+                </figcaption>
+              </figure>
+            </Pop>
+          </div>
+
+          {/* Tablets and up: stacked screenshots, like stickers */}
+          <div className="relative hidden sm:block lg:col-span-6">
             <Pop rotate={-2}>
               <a
                 href={SCOUTLY_URL}
@@ -170,13 +198,13 @@ export default function ScoutlyShowcase() {
               key={b.tag}
               as="li"
               delay={0.08 * i}
-              className="flex h-full flex-col rounded-2xl border-[3px] p-5 shadow-[4px_4px_0_#141414]"
+              className="flex h-full flex-col rounded-2xl border-[3px] p-4 shadow-[4px_4px_0_#141414] sm:p-5"
               style={{ background: b.color, borderColor: INK }}
             >
                 <span className="self-start rounded-full border-2 bg-white px-3 py-0.5 text-xs font-bold" style={{ borderColor: INK }}>
                   {i + 1} · {b.tag}
                 </span>
-                <p className="mt-4 text-xl font-extrabold leading-tight">{b.title}</p>
+                <p className="mt-3 text-lg font-extrabold leading-tight sm:mt-4 sm:text-xl">{b.title}</p>
                 <p className="mt-2 text-sm leading-snug">{b.body}</p>
             </Pop>
           ))}
