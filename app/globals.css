@@ -184,3 +184,14 @@ body {
   .aikya-orbit-ring,
   .scoutly-marquee { animation: none !important; }
 }
+@keyframes aikya-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.aikya-bob { animation: aikya-bob 6s ease-in-out infinite; }
+@keyframes scoutly-spin { to { transform: rotate(360deg); } }
+.scoutly-spin { animation: scoutly-spin 16s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .aikya-bob,
+  .scoutly-spin { animation: none !important; }
+}
