@@ -166,3 +166,14 @@ body {
   .flow-pulse { animation: none !important; }
   .status-ping { opacity: 0; }
 }
+
+/* ── Product showcases ─────────────────────────────────────────────────── */
+@keyframes scoutly-marquee {
+  to { transform: translateX(-50%); }
+}
+.scoutly-marquee { animation: scoutly-marquee 28s linear infinite; }
+.scoutly-marquee:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scoutly-marquee { animation: none !important; }
+}
